@@ -67,6 +67,27 @@ For the latest updates and release notes, see the [GitHub Releases page](https:/
    Use the config.example.yaml as your guide for format and structure
    Note that the LLM API keys are only needed if you are using the built-in client
 
+### Optional OpenAI-compatible endpoint
+
+For a local Ollama or vLLM server, edit the existing `llm.openai` section in
+`config.yaml`. Include the API prefix (usually `/v1`) and use a model ID served
+by that endpoint. Choose a model that supports tool calls for NiFi tools.
+
+```yaml
+llm:
+  openai:
+    base_url: "http://localhost:11434/v1"
+    api_key: "local"
+    models: ["team/model"]
+```
+
+The client requires a nonempty key. Use a placeholder like `local` for a
+server without authentication, or a key issued by that endpoint. Only use
+a trusted server since it receives the key, messages and tool definitions.
+This setting also applies to expert help when its provider is `openai`.
+Omit `base_url` to keep the OpenAI SDK default, including its
+`OPENAI_BASE_URL` environment override.
+
 ## Using the NiFi MCP server (stdio, any MCP client)
 
 You can use the NiFi MCP tools from **any MCP-capable client** over **stdio**, without running the REST server or chat UI. Configure your host to run the server from the **repository root** with at least one NiFi server in `config.yaml`.

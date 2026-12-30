@@ -431,6 +431,7 @@ async def ask_nifi_expert(question: str) -> str:
             
             client = OpenAI(
                 api_key=config.OPENAI_API_KEY,
+                base_url=config.OPENAI_BASE_URL,
                 timeout=60.0,
                 max_retries=2
             )

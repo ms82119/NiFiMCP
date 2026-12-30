@@ -26,7 +26,7 @@ DEFAULT_APP_CONFIG = {
     },
     'llm': {
         'google': {'api_key': None, 'models': ['gemini-1.5-pro-latest']},
-        'openai': {'api_key': None, 'models': ['gpt-4-turbo-preview']},
+        'openai': {'api_key': None, 'base_url': None, 'models': ['gpt-4-turbo-preview']},
         'perplexity': {'api_key': None, 'models': ['sonar-pro']},
         'anthropic': {'api_key': None, 'models': ['claude-sonnet-4-20250109']},
         'expert_help_model': {'provider': None, 'model': None}
@@ -207,6 +207,7 @@ def get_interface_debug_enabled() -> bool:
 
 # Load API keys using nested gets for safety
 GOOGLE_API_KEY = _APP_CONFIG.get('llm', {}).get('google', {}).get('api_key')
+OPENAI_BASE_URL = _APP_CONFIG.get('llm', {}).get('openai', {}).get('base_url') or None
 OPENAI_API_KEY = _APP_CONFIG.get('llm', {}).get('openai', {}).get('api_key')
 PERPLEXITY_API_KEY = _APP_CONFIG.get('llm', {}).get('perplexity', {}).get('api_key')
 ANTHROPIC_API_KEY = _APP_CONFIG.get('llm', {}).get('anthropic', {}).get('api_key')

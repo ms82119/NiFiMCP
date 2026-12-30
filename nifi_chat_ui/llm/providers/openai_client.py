@@ -18,13 +18,15 @@ class OpenAIClient(LLMProvider):
     def __init__(self, config: Dict[str, Any]):
         if "openai" in config:
             openai_config = config["openai"]
+            base_url = openai_config.get("base_url")
             api_key = openai_config.get("api_key")
             self.available_models = openai_config.get("models", ["gpt-4", "gpt-3.5-turbo"])
         else:
+            base_url = config.get("OPENAI_BASE_URL")
             api_key = config.get("OPENAI_API_KEY")
             self.available_models = config.get("OPENAI_MODELS", ["gpt-4", "gpt-3.5-turbo"])
         super().__init__(api_key)
-        self.client = OpenAI(api_key=api_key)
+        self.client = OpenAI(api_key=api_key, base_url=base_url or None)
         self.token_counter = TokenCounter()
         self.logger = logger.bind(provider="OpenAI")
     
